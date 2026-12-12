@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meu treino">
+<meta name="theme-color" content="#0F6B5C">
+<title>Meu treino</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><p class="mut" id="data"></p><h1 id="h"></h1><p id="foco"></p><div id="track" aria-hidden="true"></div><p id="cont" role="status"></p></header>
+<nav id="week" aria-label="Dias da semana"></nav>
+<p id="aviso"></p>
+<main id="list"></main>
+<section>
+<h2>Como foi o dia</h2>
+<label>Disposição (1 a 5)</label><div class="scale" data-k="disp"></div>
+<label>Energia após (1 a 5)</label><div class="scale" data-k="en"></div>
+<label for="tempo">Tempo total (minutos)</label><input id="tempo" inputmode="numeric">
+<label for="obs">Observações e ajustes</label><textarea id="obs" rows="3"></textarea>
+</section>
+<footer>Termine as séries sentindo que ainda faria 2 ou 3 repetições com boa técnica. Não force a amplitude nem treine com dor aguda, tontura ou falta de ar fora do esperado.<br>Suas marcações ficam salvas só neste navegador.</footer>
+<script src="dados.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

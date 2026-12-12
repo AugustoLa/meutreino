@@ -45,3 +45,5 @@ footer{font-size:.85rem;margin-top:24px}
 .num{font:800 4rem/1.1 'Bricolage Grotesque',system-ui;font-variant-numeric:tabular-nums}
 .bts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:8px}
 body.tocando{padding-bottom:320px}
+.sec{flex:1;display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;text-align:left}
+.sec small{font:400 .9rem system-ui}.sec em{margin-left:auto;font:400 .85rem system-ui;color:var(--mut)}

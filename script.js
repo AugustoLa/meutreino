@@ -41,7 +41,7 @@ function montar(){
   $('#h').textContent=dia.dia;$('#foco').textContent=dia.foco;
   let bloco='';
   $('#list').innerHTML=dia.itens.map((x,i)=>{
-    const h=x.bloco!==bloco?`<h2 class="${bloco=x.bloco}"><i></i>${bloco}</h2>`:'';
+    const h=x.bloco!==bloco?`<h2 class="${bloco=x.bloco}"><button class="sec" data-s="${bloco}"><i></i><span>${bloco}</span><small></small><em></em></button></h2>`:'';
     return h+`<article class="it ${x.bloco}" data-i="${i}"><div class="row"><button class="chk" aria-label="Marcar ${esc(x.nome)} como feito">✓</button><button class="open" aria-expanded="false"><span><b>${esc(x.nome)}</b><small></small></span><em aria-hidden="true">▾</em></button><button class="play" aria-label="Iniciar ${esc(x.nome)}">▶</button></div><div class="panel" hidden></div></article>`;
   }).join('');
   const r=reg();
@@ -58,6 +58,13 @@ function pintar(){
     el.querySelector('.chk').setAttribute('aria-pressed',!!m);
     el.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));
   });
+  document.querySelectorAll('.sec').forEach(b=>{
+    const L=dia.itens.filter(x=>x.bloco===b.dataset.s),min=!!(r.min||{})[b.dataset.s];
+    b.setAttribute('aria-expanded',!min);
+    b.querySelector('small').textContent=L.filter(x=>r.s[x.nome]).length+' de '+L.length;
+    b.querySelector('em').textContent=min?'Mostrar ▸':'Recolher ▾';
+  });
+  document.querySelectorAll('.it').forEach(el=>el.hidden=!!(r.min||{})[dia.itens[el.dataset.i].bloco]);
   $('#track').innerHTML=dia.itens.map(x=>`<span class="${x.bloco}${r.s[x.nome]?' ok':''}"></span>`).join('');
   $('#cont').textContent=n===dia.itens.length?'Dia completo. Todas as atividades feitas.':`${n} de ${dia.itens.length} atividades concluídas`;
   $('#week').innerHTML=DATA.map((d,i)=>{
@@ -168,7 +175,7 @@ function avancar(){
 function proximo(){
   const L=DATA[T.sel].itens,r=db.dias[T.k];
   for(let o=1;o<=L.length;o++){const j=(T.i+o)%L.length;
-    if(!r.s[L[j].nome]&&(!/volta/.test(T.x.series)||/volta/.test(L[j].series)))return j}
+    if(!r.s[L[j].nome]&&!(r.min||{})[L[j].bloco]&&(!/volta/.test(T.x.series)||/volta/.test(L[j].series)))return j}
   return -1;
 }
 function parar(){
@@ -200,6 +207,13 @@ document.addEventListener('click',e=>{
 document.addEventListener('visibilitychange',()=>{
   if(!T||T.fim)return;
   if(!document.hidden)acordar();else if(T.on&&T.passos[T.n].reps)pausar();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.sec');if(!b)return;
+  const k=iso(dataDe(sel)),r=db.dias[k]=db.dias[k]||{s:{}},s=b.dataset.s;
+  r.min=r.min||{};r.min[s]=!r.min[s];salvar();
+  if(r.min[s]&&$('.it.'+s+' .panel:not([hidden])'))fechar();
+  pintar();
 });
 function iniciar(){hojeKey=iso(new Date());sel=wd();montar()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso(new Date())!==hojeKey)iniciar()});
